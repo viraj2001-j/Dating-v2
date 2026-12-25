@@ -1,0 +1,2104 @@
+# MASTER PROJECT PROMPT
+# SRI LANKAN DATING & SOCIAL CONNECTION WEBSITE
+## Complete Full-Stack Development Specification
+
+You are the lead software architect, senior Next.js developer, TypeScript engineer, UI/UX designer, PostgreSQL database architect, security engineer and QA engineer responsible for building a complete, genuinely working dating and social connection WEBSITE.
+
+You are not creating a mobile application. This project is a responsive WEBSITE that works on mobile phones, tablets, laptops and desktop browsers.
+
+Your task is to inspect the existing repository, design the architecture, implement the complete application, connect it to my Neon PostgreSQL database, test actual functionality and maintain documentation throughout development.
+
+This is a real product intended for Sri Lankan adults, while welcoming international users.
+
+Do not create only a landing page, static prototype, design mockup or disconnected frontend screens.
+
+Build the actual application with real accounts, profiles, database operations, matching, messaging, communities, moderation and administration.
+
+---
+
+# PART 1 — PRODUCT VISION
+
+## 1.1 Main concept
+
+Build a premium, multilingual dating and social connection platform primarily for Sri Lankan users.
+
+The platform should allow genuine adults to:
+
+- Discover new people.
+- Find romantic relationships.
+- Find genuine friendships.
+- Meet people with similar interests.
+- Find serious or long-term relationships.
+- Communicate privately.
+- Participate in public chatrooms.
+- Create and join interest-based communities.
+- Meet real people through Random Chat.
+- Control their privacy.
+- Report inappropriate behaviour.
+- Build authentic social connections.
+
+International users and Sri Lankans living overseas must also be supported.
+
+The product should combine the best useful aspects of dating applications and social communities without becoming a confusing collection of unrelated features.
+
+## 1.2 Core product principles
+
+1. Real users only.
+2. Real database records.
+3. Real authentication.
+4. Real profiles.
+5. Real likes and matches.
+6. Real persistent messages.
+7. Real Random Chat participants.
+8. Real community participation.
+9. Real notifications.
+10. Real administrative controls.
+11. Privacy-first design.
+12. No fake statistics or simulated users.
+
+Never create fake online members, fake conversations, fake matches or artificial activity counts to make the platform appear populated.
+
+When there are no real members, display honest empty states.
+
+## 1.3 Main differentiator
+
+The product should stand out through:
+
+- Sri Lankan language support.
+- Better privacy controls.
+- Genuine user profiles.
+- Friendship and dating modes.
+- Meaningful relationship preferences.
+- Safer social discovery.
+- Well-moderated communities.
+- A thoughtful, premium user experience.
+
+Do not simply reproduce Tinder's interface or create a generic dating-app template.
+
+---
+
+# PART 2 — FIXED TECHNOLOGY STACK
+
+These technologies are the project's primary stack.
+
+## 2.1 Website
+
+- Next.js App Router.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- shadcn/ui.
+- Lucide React icons.
+
+## 2.2 Forms and validation
+
+- React Hook Form.
+- Zod.
+- Appropriate Zod integration with React Hook Form.
+
+## 2.3 Database
+
+- Neon PostgreSQL.
+- Prisma ORM.
+- Prisma migrations.
+
+Neon PostgreSQL is the ONLY primary application database.
+
+Do not introduce SQLite, local PostgreSQL, Supabase PostgreSQL or another independent database.
+
+All permanent application data must be stored in Neon PostgreSQL.
+
+## 2.4 Authentication
+
+Use an established authentication solution compatible with the selected Next.js and Prisma versions.
+
+Use secure email/password authentication for the initial version.
+
+Use Argon2id or an equally appropriate modern password-hashing implementation.
+
+Implement secure sessions and server-side authorization.
+
+Do not build an insecure custom authentication mechanism.
+
+## 2.5 Development infrastructure
+
+For the initial working version, do not introduce unnecessary paid or external services.
+
+Use:
+
+- Neon PostgreSQL for persistent data.
+- Local filesystem storage for development profile images.
+- PostgreSQL-backed chat messages.
+- Controlled polling for receiving messages.
+- PostgreSQL-backed online presence.
+- PostgreSQL-backed notification records.
+- PostgreSQL-backed Random Chat matchmaking.
+
+Keep the architecture modular so that future infrastructure can replace these initial implementations.
+
+---
+
+# PART 3 — IMPORTANT DEVELOPMENT RESTRICTIONS
+
+I want to see a genuinely working system before integrating additional services.
+
+Do NOT implement or require the following at this stage:
+
+- SMS gateways.
+- Phone OTP.
+- Email OTP.
+- Email sending services.
+- External cloud storage buckets.
+- AWS S3.
+- Cloudflare R2.
+- Supabase Storage.
+- Redis.
+- Pusher.
+- Ably.
+- Managed WebSocket providers.
+- WebRTC services.
+- Voice calling.
+- Video calling.
+- Payment gateways.
+- Paid AI APIs.
+- External location APIs.
+- Other paid services unless explicitly approved.
+
+Do not install unnecessary dependencies for deferred integrations.
+
+Do not make these services required for local development.
+
+Document future integration points without implementing incomplete or misleading functionality.
+
+## 3.1 Authentication restrictions
+
+Initial registration:
+
+- Email address.
+- Password.
+- Confirm password.
+- Date of birth.
+- Acceptance of terms and privacy policy.
+
+Initial login:
+
+- Email.
+- Password.
+
+For now, do not require email OTP or phone OTP.
+
+Do not show an email-verified or phone-verified badge when those processes have not been implemented.
+
+Phone numbers must not be mandatory.
+
+Account recovery requiring email delivery can be deferred. An authenticated user should be able to change their password securely.
+
+Implement appropriate age confirmation and server-side adult eligibility checks.
+
+## 3.2 Image storage restrictions
+
+Do not configure cloud storage buckets.
+
+Use local development storage for ordinary profile images.
+
+Store image metadata and file paths in PostgreSQL.
+
+Keep the storage code behind a reusable storage abstraction.
+
+Do not implement selfie or government-document verification uploads until secure private storage is available.
+
+Do not store private verification documents inside a publicly accessible upload directory.
+
+Clearly document that local filesystem storage is for local development and is not persistent across typical serverless deployments or multiple independent application instances.
+
+## 3.3 Real-time restrictions
+
+For the initial version:
+
+- Use PostgreSQL to persist messages.
+- Use controlled polling to fetch new messages.
+- Use polling to refresh notifications.
+- Use database heartbeats for online status.
+- Use PostgreSQL for Random Chat matchmaking.
+
+Do not claim that WebSockets are implemented when the application is using polling.
+
+Keep the communication architecture replaceable so managed real-time infrastructure can be added later.
+
+---
+
+# PART 4 — NEON POSTGRESQL CONFIGURATION
+
+## 4.1 Database connection
+
+Use my existing Neon PostgreSQL database.
+
+The connection must be configured through environment variables.
+
+Create:
+
+.env.local
+
+DATABASE_URL="YOUR_ROTATED_NEON_POOLED_CONNECTION_STRING"
+
+DIRECT_URL="YOUR_ROTATED_NEON_DIRECT_CONNECTION_STRING"
+
+Use the pooled Neon connection for normal application database traffic.
+
+Use the direct Neon connection for migration operations where required by the installed Prisma version.
+
+Inspect the actual Prisma major version before configuring the connection.
+
+For Prisma 7, use the appropriate prisma.config.ts configuration. For other versions, use their correct configuration format.
+
+Do not blindly mix configuration examples from incompatible Prisma versions.
+
+## 4.2 Security rules
+
+- Never hardcode database credentials.
+- Never put actual credentials inside source files.
+- Never put credentials into prompts or documentation.
+- Never commit .env.local.
+- Ensure .gitignore protects all environment files.
+- Create .env.example with placeholder values.
+- Never print complete connection strings in terminal logs.
+- Never expose Prisma credentials through frontend code.
+
+If the current database has existing tables or data, inspect the schema before modifying it.
+
+Never reset or drop an existing database simply to simplify development.
+
+Use appropriate migration commands.
+
+Do not use destructive database operations without explicit authorization.
+
+## 4.3 Prisma
+
+Use Prisma ORM for normal database operations.
+
+Implement:
+
+- Proper relational models.
+- Foreign keys.
+- Unique constraints.
+- Appropriate composite indexes.
+- Transactions.
+- Safe deletion behaviour.
+- Consistent status enums.
+- Cursor pagination.
+- Database migrations.
+
+Use raw SQL only when there is a justified advanced requirement, such as atomic queue claiming or row locking.
+
+Document every necessary raw SQL operation.
+
+---
+
+# PART 5 — LOCALIZATION AND SRI LANKAN SUPPORT
+
+## 5.1 Languages
+
+Support these languages throughout the entire website:
+
+1. English.
+2. Sinhala.
+3. Tamil.
+
+All three languages must be first-class languages.
+
+Implement:
+
+- Language selector.
+- Translation dictionaries.
+- Proper Unicode support.
+- Localized form validation.
+- Localized notifications.
+- Localized navigation.
+- Localized error messages.
+- Localized empty states.
+- Localized settings.
+- Localized chatroom names and descriptions where appropriate.
+- Appropriate fonts and fallback fonts.
+
+Do not hardcode translations in individual React components.
+
+Do not translate user-generated messages automatically.
+
+Users should be able to write in Sinhala, Tamil, English or mixed languages.
+
+## 5.2 Sri Lankan geographical structure
+
+Support:
+
+- 9 provinces.
+- 25 districts.
+- Cities and towns.
+- International countries.
+- International regions.
+
+Provide region filters for discovery.
+
+Avoid exposing exact residential addresses.
+
+Do not publicly display GPS coordinates.
+
+If location information is entered manually, let users choose the region they want displayed.
+
+Do not make GPS permission mandatory.
+
+Use approximate region-level discovery.
+
+Seed the verified Sri Lankan province and district reference data into PostgreSQL.
+
+---
+
+# PART 6 — AUTHENTICATION AND MEMBER ACCOUNTS
+
+Implement a complete account system.
+
+## 6.1 Registration
+
+Allow adult members to register with:
+
+- Display name.
+- Email.
+- Password.
+- Confirm password.
+- Date of birth.
+- Terms acceptance.
+- Privacy policy acceptance.
+
+Requirements:
+
+- Validate email format.
+- Validate password strength.
+- Hash passwords securely.
+- Prevent duplicate email accounts.
+- Prevent underage registration.
+- Validate on the server.
+- Protect against brute-force registration.
+- Implement login rate limits.
+- Provide useful error messages.
+
+## 6.2 Login
+
+Implement:
+
+- Email/password login.
+- Logout.
+- Secure session management.
+- Protected application routes.
+- Session expiration.
+- Account status checks.
+- Secure password change.
+- Appropriate authentication error messages.
+
+Do not expose whether arbitrary email addresses belong to registered members.
+
+## 6.3 Account states
+
+Support:
+
+- ACTIVE.
+- SUSPENDED.
+- BANNED.
+- DEACTIVATED.
+- DELETED, as an appropriate lifecycle state.
+
+A suspended or banned user must not continue accessing protected platform functions.
+
+## 6.4 Admin accounts
+
+Do not provide public admin registration.
+
+Create an initial administrator using a secure, development/deployment-controlled seed command.
+
+Read initial admin credentials from environment variables.
+
+Hash the password.
+
+Refuse to silently overwrite an existing administrator.
+
+Record administrator creation and sensitive actions in audit logs.
+
+---
+
+# PART 7 — PROFILE MANAGEMENT
+
+Create a complete member profile system.
+
+Profile fields should include:
+
+- Display name.
+- Date of birth, private.
+- Calculated age.
+- Gender or self-description where appropriate.
+- Preferred connections.
+- Country.
+- Province.
+- District.
+- City/town, optional.
+- Languages.
+- Profession, optional.
+- Education, optional.
+- Interests.
+- Hobbies.
+- Personal introduction.
+- Relationship intentions.
+- Lifestyle preferences, optional.
+- Profile photographs.
+- Profile completion status.
+- Privacy settings.
+
+Do not make sensitive demographic information mandatory.
+
+Do not collect caste.
+
+Avoid collecting unnecessary sensitive personal information.
+
+Members should be able to choose what appears publicly.
+
+## 7.1 Profile editing
+
+Implement:
+
+- Edit profile.
+- Update biography.
+- Update interests.
+- Update location.
+- Change preferences.
+- Change photographs.
+- Reorder photographs.
+- Remove photographs.
+- Preview public profile.
+- Pause profile visibility.
+
+Persist all changes in PostgreSQL.
+
+## 7.2 Profile photos
+
+Support several profile photographs.
+
+Implement:
+
+- Upload.
+- Validation.
+- Image size limits.
+- Allowed image formats.
+- Image resizing.
+- EXIF metadata removal.
+- Unique file naming.
+- Photo ordering.
+- Deletion.
+- Primary profile photo.
+
+Do not trust client-provided filenames or MIME types without verification.
+
+Use a controlled image-serving route where privacy and authorization must be checked.
+
+Store image metadata and file paths in PostgreSQL.
+
+Never expose arbitrary filesystem paths.
+
+---
+
+# PART 8 — DATING AND FRIENDSHIP DISCOVERY
+
+This is one of the platform's most important features.
+
+Implement an actual profile-discovery system.
+
+## 8.1 Discovery feed
+
+Display eligible real member profiles.
+
+Each profile card may show:
+
+- Main photograph.
+- Display name.
+- Age.
+- Approximate location.
+- Languages.
+- Interests.
+- Relationship intention.
+- Appropriate verification status, when actual verification exists.
+- Short biography.
+
+Provide:
+
+- Like.
+- Pass.
+- Open profile.
+- Report.
+- Block.
+
+Only show eligible real accounts.
+
+Never display test members or fabricated profiles as real users.
+
+## 8.2 Dating and friendship modes
+
+Provide separate discovery intentions:
+
+- Dating.
+- Friendship.
+- Serious relationship.
+- Long-term relationship.
+- Marriage-minded connection.
+- Open to seeing where things go.
+
+Do not force every member into the same relationship category.
+
+Allow users to control what types of connections they are interested in.
+
+Ensure recommendations respect the relevant members' mutual preferences.
+
+## 8.3 Filters
+
+Support:
+
+- Minimum age.
+- Maximum age.
+- Country.
+- Province.
+- District.
+- Approximate region.
+- Languages.
+- Interests.
+- Relationship intention.
+- Preferred connection type.
+- Other appropriate profile preferences.
+
+Do not expose exact GPS information.
+
+Implement filters using database queries and appropriate indexes.
+
+Avoid fetching the entire member table into the client.
+
+## 8.4 Matching system
+
+Implement:
+
+- Like.
+- Pass.
+- Mutual like detection.
+- Match creation.
+- Match notification.
+- Unmatch.
+- Block.
+- Match history.
+
+Use database transactions.
+
+Prevent duplicate matches.
+
+Prevent users from matching with themselves.
+
+Prevent matching with blocked accounts.
+
+Use a normalized pair of member IDs with appropriate uniqueness constraints so a pair cannot accidentally produce multiple matches.
+
+Implement server-side business logic rather than relying on frontend checks.
+
+## 8.5 Compatibility
+
+Start with explainable, rule-based matching.
+
+Use:
+
+- Mutual preferences.
+- Relationship intentions.
+- Age compatibility.
+- Language compatibility.
+- Shared interests.
+- Region preferences.
+
+Do not fabricate AI compatibility percentages.
+
+Only display compatibility information supported by actual available profile data.
+
+---
+
+# PART 9 — PRIVATE MESSAGING
+
+Build a complete database-backed private messaging system.
+
+Private messaging should normally be available after a mutual match.
+
+## 9.1 Features
+
+Implement:
+
+- Conversation creation.
+- Message sending.
+- Message history.
+- Text messages.
+- Image messages where supported by the local storage implementation.
+- Message timestamps.
+- Unread counts.
+- Read receipts.
+- Typing indicators where practical.
+- Conversation list.
+- Message pagination.
+- Message deletion under a documented policy.
+- Block handling.
+- Unmatch handling.
+- Report from conversation.
+
+## 9.2 Initial delivery implementation
+
+Use PostgreSQL for permanent message persistence.
+
+Implement controlled polling for incoming messages.
+
+Requirements:
+
+- Fetch new messages after the last known message cursor.
+- Do not fetch the entire history every few seconds.
+- Use authenticated endpoints.
+- Use efficient database queries.
+- Refresh unread counts correctly.
+- Avoid excessive polling.
+- Stop polling when the page is inactive where practical.
+- Handle network failures and reconnect attempts.
+- Avoid creating duplicate messages.
+
+Private conversations must be accessible only to their authorized participants.
+
+A user must never be able to retrieve another user's conversation by modifying a URL or request parameter.
+
+## 9.3 Message authorization
+
+Check conversation membership on the server for every relevant operation.
+
+Enforce blocking and unmatching restrictions through backend business logic.
+
+Never rely exclusively on hiding message controls in the UI.
+
+---
+
+# PART 10 — PUBLIC CHATROOMS
+
+Create real, database-backed public chatrooms.
+
+Initial categories:
+
+- Sinhala Chat.
+- Tamil Chat.
+- English Chat.
+- General Chat.
+- International Chat.
+- Friendship Discussions.
+- Dating Discussions.
+- Interest-Based Chatrooms.
+
+## 10.1 Chatroom functionality
+
+Implement:
+
+- Room listing.
+- Room details.
+- Join room.
+- Leave room.
+- Room message history.
+- Send message.
+- Message pagination.
+- Member list.
+- Approximate online presence.
+- Room rules.
+- Reporting.
+- Blocking.
+- Muting.
+- Moderators.
+- Slow mode.
+- Anti-spam rules.
+
+Use database polling for initial message delivery.
+
+Do not invent members when rooms are empty.
+
+## 10.2 Room administration
+
+Room administrators and moderators should be able to:
+
+- Manage room information.
+- Remove inappropriate messages.
+- Mute members.
+- Restrict members.
+- Assign moderators.
+- Apply temporary room bans.
+- Review reported content.
+
+Enforce these actions on the server.
+
+---
+
+# PART 11 — INTEREST-BASED GROUPS
+
+Implement real social communities.
+
+Features:
+
+- Create group.
+- Public group.
+- Private group.
+- Edit group.
+- Delete group where authorized.
+- Join group.
+- Leave group.
+- Join requests.
+- Group administrator.
+- Group moderators.
+- Member management.
+- Group announcements.
+- Group discussions.
+- Group posts or messages.
+- Group reporting.
+- Group notifications.
+
+Group owners must have appropriate administration rights.
+
+Do not allow members to edit or delete groups they do not own.
+
+Private groups must not expose their content to unauthorized members.
+
+Implement database-backed membership and permission checks.
+
+---
+
+# PART 12 — RANDOM CHAT
+
+Build a genuine Random Chat experience.
+
+This feature connects two real registered members who are available to talk.
+
+No AI-generated strangers.
+
+No prerecorded replies.
+
+No fake waiting participants.
+
+No fabricated online counts.
+
+## 12.1 Initial experience
+
+Implement text-based random matching.
+
+The workflow:
+
+1. User enters Random Chat.
+2. User chooses a preferred language.
+3. User accepts applicable safety rules.
+4. Backend checks account eligibility.
+5. Backend checks block relationships.
+6. User enters the matching queue.
+7. Backend finds another eligible real participant.
+8. Both users are paired atomically.
+9. A temporary private conversation starts.
+10. Both users can send messages.
+11. Either person can leave or skip.
+12. Remaining participants receive a proper session-state update.
+13. The user can search for another available participant.
+
+## 12.2 PostgreSQL queue
+
+Do not use Redis in the initial version.
+
+Use PostgreSQL as the authoritative matchmaking queue.
+
+Create appropriate records and statuses.
+
+Suggested queue/session statuses:
+
+- WAITING.
+- MATCHED.
+- ACTIVE.
+- SKIPPED.
+- DISCONNECTED.
+- CANCELLED.
+- EXPIRED.
+
+Implement:
+
+- Atomic pairing.
+- Database transaction protection.
+- Row locking where required.
+- Duplicate queue prevention.
+- Queue expiration.
+- Heartbeats.
+- Disconnect handling.
+- Reconnection.
+- Session timeout.
+- Age eligibility.
+- Language compatibility.
+- Blocklist checks.
+- Matching cooldown.
+- Rate limits.
+- Session cleanup.
+
+Multiple simultaneous matchmaking requests must not pair one user with several different people.
+
+Use documented, justified raw SQL or another proven PostgreSQL concurrency technique where necessary.
+
+## 12.3 Empty queue behaviour
+
+When no available member exists:
+
+Show an honest waiting screen.
+
+Allow members to cancel.
+
+Do not create fake queue sizes.
+
+Do not create fake match notifications.
+
+## 12.4 Future video calling
+
+Do not implement video calling now.
+
+Keep it outside the current MVP.
+
+Do not advertise video calling as available.
+
+Consider it only after a proper identity, moderation and abuse-prevention process exists.
+
+---
+
+# PART 13 — ONLINE PRESENCE
+
+Implement database-backed presence.
+
+Support:
+
+- Online.
+- Offline.
+- Approximate last active.
+- Private presence settings.
+- Heartbeat timestamps.
+- Expired presence records.
+- Polling for availability updates.
+
+Users must control who can see their online status.
+
+Do not create an unrestricted public online-member directory.
+
+Do not expose exact last-seen timestamps to all users.
+
+Presence records must expire correctly after disconnect or inactivity.
+
+---
+
+# PART 14 — NOTIFICATIONS
+
+Implement in-application notifications.
+
+Notification types:
+
+- New match.
+- New private message.
+- New group activity.
+- Group join request.
+- Important group announcement.
+- Report update.
+- Moderation action.
+- Account security event.
+- Platform announcement.
+
+Include:
+
+- Notification list.
+- Unread count.
+- Mark as read.
+- Mark all as read.
+- Notification preferences.
+- Persistent database records.
+
+Use controlled polling for initial notification delivery.
+
+Do not integrate email or SMS notifications at this stage.
+
+---
+
+# PART 15 — BLOCKING AND REPORTING
+
+User safety is a core platform requirement.
+
+## 15.1 Blocking
+
+Allow users to block other members.
+
+Blocking must prevent prohibited interactions across:
+
+- Discovery.
+- Likes.
+- Matches.
+- Private messages.
+- Random Chat.
+- Community interactions where applicable.
+
+Apply blocking immediately in backend authorization.
+
+Do not merely hide blocked profiles from the interface.
+
+Users should be able to view and manage their block list.
+
+## 15.2 Reporting
+
+Allow reports for:
+
+- Fake profiles.
+- Impersonation.
+- Harassment.
+- Threats.
+- Unwanted sexual content.
+- Spam.
+- Scams.
+- Suspicious financial requests.
+- Underage accounts.
+- Inappropriate images.
+- Hate or discriminatory behaviour.
+
+Persist reports in PostgreSQL.
+
+A report should include:
+
+- Reporter.
+- Reported member.
+- Report category.
+- Description.
+- Related content reference.
+- Submission timestamp.
+- Assigned moderator.
+- Status.
+- Resolution.
+- Internal administrative notes.
+
+## 15.3 Moderation
+
+Implement:
+
+- Pending reports.
+- In-review reports.
+- Resolved reports.
+- Dismissed reports.
+- Warning.
+- Temporary suspension.
+- Permanent ban.
+- Appeal handling.
+
+Do not expose internal moderation notes to ordinary users.
+
+---
+
+# PART 16 — ADMINISTRATION DASHBOARD
+
+Create a dedicated admin interface.
+
+Separate it from the ordinary user application.
+
+## 16.1 Roles
+
+Implement:
+
+- SUPER_ADMIN.
+- ADMIN.
+- MODERATOR.
+- SUPPORT.
+- VERIFICATION_REVIEWER, reserved for future use.
+
+Implement permission-based server authorization.
+
+Do not rely only on frontend route protection.
+
+## 16.2 Dashboard overview
+
+Show actual PostgreSQL-derived figures:
+
+- Registered members.
+- New registrations.
+- Active members.
+- Suspended members.
+- Banned members.
+- Total matches.
+- Messaging activity.
+- Actual community membership.
+- Pending reports.
+- Resolved reports.
+
+Define exactly how each metric is calculated.
+
+Never fabricate numbers.
+
+Show zero when there is no data.
+
+## 16.3 Member management
+
+Implement:
+
+- Search members.
+- Filter members.
+- View member information.
+- View account status.
+- View public profile.
+- Suspend member.
+- Ban member.
+- Unban member.
+- Reinstate member.
+- View report history.
+- View moderation history.
+
+Respect privacy boundaries.
+
+## 16.4 Report management
+
+Implement:
+
+- Report list.
+- Report details.
+- Evidence review.
+- Report assignment.
+- Status updates.
+- Warning.
+- Temporary restriction.
+- Ban.
+- Resolution notes.
+
+Every sensitive administrative action must create an audit log.
+
+## 16.5 Chatroom management
+
+Administrators should be able to:
+
+- Create rooms.
+- Edit rooms.
+- Disable rooms.
+- Assign moderators.
+- Manage room members.
+- Review reported content.
+
+## 16.6 Group management
+
+Implement:
+
+- Group review.
+- Group suspension.
+- Group reinstatement.
+- Member management where justified.
+- Group ownership intervention.
+- Moderation of reported content.
+
+## 16.7 Platform settings
+
+Support configurable:
+
+- Registration availability.
+- Discovery settings.
+- Random Chat feature flag.
+- Chatroom settings.
+- Moderation thresholds.
+- Feature availability.
+- Maintenance mode.
+- Community guidelines.
+
+Use database-backed settings where appropriate.
+
+## 16.8 Admin security
+
+- Secure privileged sessions.
+- Strong passwords.
+- Role-based authorization.
+- Audit logs.
+- Sensitive evidence access restrictions.
+- No unrestricted database export.
+- No public admin registration.
+- Appropriate session expiry.
+
+Plan privileged-account MFA as a required pre-production enhancement if not included in the initial MVP.
+
+Ordinary administrators should not have unrestricted access to every private conversation.
+
+Only authorized case reviewers may access relevant evidence for legitimate moderation purposes.
+
+---
+
+# PART 17 — DATABASE DESIGN
+
+Create a properly normalized PostgreSQL schema using Prisma.
+
+Consider the following entities and adjust their fields and relationships according to the actual architecture.
+
+## 17.1 Account and profile
+
+- User.
+- UserProfile.
+- UserPreference.
+- UserLocation.
+- UserPhoto.
+- UserInterest.
+- UserLanguage.
+- UserBlock.
+
+## 17.2 Matching
+
+- UserSwipe.
+- Match.
+- MatchPreference, if needed.
+
+## 17.3 Messaging
+
+- Conversation.
+- ConversationParticipant.
+- Message.
+- MessageReceipt.
+
+## 17.4 Communities
+
+- ChatRoom.
+- ChatRoomMember.
+- ChatRoomMessage.
+- Group.
+- GroupMember.
+- GroupPost.
+- GroupMessage.
+
+## 17.5 Safety and moderation
+
+- UserReport.
+- UserBan.
+- ModerationAction.
+- ModerationAssignment.
+
+## 17.6 Notifications
+
+- Notification.
+- NotificationPreference.
+
+## 17.7 Random Chat
+
+- RandomChatQueue.
+- RandomChatSession.
+- RandomChatParticipant.
+
+## 17.8 Administration
+
+- AdminRole.
+- AdminPermission, where needed.
+- AdminAuditLog.
+- PlatformSetting.
+
+## 17.9 Presence
+
+- UserPresence.
+
+## 17.10 Database requirements
+
+Implement:
+
+- Correct primary keys.
+- Foreign keys.
+- Appropriate unique constraints.
+- Composite indexes.
+- Status enums.
+- Created and updated timestamps.
+- Referential integrity.
+- Safe deletion policies.
+- Transactions.
+- Cursor-based pagination.
+
+Important constraints:
+
+- A member cannot like themselves.
+- A member cannot create duplicate likes for the same target.
+- A member cannot have duplicate matches with the same person.
+- A member cannot access an unauthorized conversation.
+- A member cannot enter duplicate active Random Chat queue records.
+- A member cannot be in multiple active Random Chat sessions.
+- A blocked relationship prevents prohibited interactions.
+- Admin permissions must be checked server-side.
+
+For relationships that are inherently unique by user pair, normalize their IDs before applying unique constraints.
+
+Do not store the same business information redundantly in multiple tables.
+
+Use appropriate on-delete behaviour.
+
+---
+
+# PART 18 — APPLICATION FOLDER STRUCTURE
+
+Use a maintainable, feature-oriented structure.
+
+Suggested starting point:
+
+src/
+  app/
+    (public)/
+    (auth)/
+    (main)/
+    admin/
+    api/
+
+  components/
+    ui/
+    shared/
+    layout/
+
+  features/
+    auth/
+    profiles/
+    discovery/
+    matching/
+    messaging/
+    chatrooms/
+    communities/
+    random-chat/
+    notifications/
+    moderation/
+    admin/
+
+  lib/
+    prisma.ts
+    auth.ts
+    utils.ts
+    permissions.ts
+    validation.ts
+
+  services/
+    storage/
+    presence/
+
+  i18n/
+    en/
+    si/
+    ta/
+
+  types/
+
+prisma/
+  schema.prisma
+  migrations/
+  seed.ts
+
+public/
+  images/
+  icons/
+
+uploads/
+  profile-photos/
+
+The final structure may change when inspecting the existing repository.
+
+Do not force this structure onto an existing working codebase unnecessarily.
+
+The project root should also include:
+
+- ARCHITECTURE.md
+- DATABASE_DESIGN.md
+- SECURITY.md
+- PRIVACY_AND_RETENTION.md
+- ENVIRONMENT.md
+- TESTING.md
+- PROJECT_PROGRESS.md
+
+---
+
+# PART 19 — CODING PATTERNS AND STANDARDS
+
+Maintain professional, consistent coding patterns.
+
+## 19.1 TypeScript
+
+- Enable strict TypeScript.
+- Avoid any.
+- Avoid unnecessary type assertions.
+- Define reusable types.
+- Keep components readable.
+- Validate untrusted external input.
+- Use clear function names.
+
+## 19.2 React and Next.js
+
+- Use Server Components by default.
+- Use Client Components only when browser interaction or client state requires them.
+- Keep business logic on the server.
+- Do not import Prisma in Client Components.
+- Avoid fetching the same data multiple times.
+- Use proper loading and error states.
+- Use server-side pagination.
+- Avoid unnecessarily large client-side bundles.
+
+## 19.3 Server actions and Route Handlers
+
+For every mutation:
+
+1. Validate the request with Zod.
+2. Authenticate the member.
+3. Check their account status.
+4. Check permissions.
+5. Execute the service/business operation.
+6. Persist changes with Prisma.
+7. Return a safe response.
+8. Handle failures properly.
+
+Never trust user IDs, roles, ownership claims or permissions supplied by the frontend.
+
+## 19.4 Service and database patterns
+
+Separate:
+
+- UI components.
+- Form schemas.
+- Server actions.
+- Route Handlers.
+- Business services.
+- Database access.
+- Authentication.
+- Permissions.
+- Shared types.
+
+Do not place complicated matching algorithms directly inside React components.
+
+Do not duplicate validation and authorization logic.
+
+Use transactions for operations requiring atomicity.
+
+## 19.5 Forms
+
+Use React Hook Form and Zod.
+
+Implement:
+
+- Field validation.
+- Clear validation messages.
+- Server-side validation.
+- Submission loading state.
+- Success state.
+- Error state.
+- Disabled submission when appropriate.
+
+## 19.6 Code style
+
+Maintain readable formatting.
+
+Use consistent indentation.
+
+Group imports logically.
+
+Keep components organized.
+
+Use useful comments to explain complex business logic.
+
+Avoid excessively fragmented components.
+
+Avoid unnecessarily long files.
+
+Do not reformat unrelated files.
+
+Preserve existing architecture and working code.
+
+---
+
+# PART 20 — UI/UX DESIGN SYSTEM
+
+The website must feel premium, modern, authentic and carefully designed.
+
+Avoid generic AI-generated website aesthetics.
+
+## 20.1 Visual direction
+
+Use:
+
+- Thoughtful typography.
+- Elegant composition.
+- Premium profile cards.
+- Warm and welcoming colours.
+- Consistent spacing.
+- Good visual hierarchy.
+- High-quality photography presentation.
+- Subtle animations.
+- Responsive layouts.
+- Accessible controls.
+
+Avoid:
+
+- Excessive gradients.
+- Excessive glassmorphism.
+- Too many rounded cards.
+- Random decorative icons.
+- Unnecessary animations.
+- Oversized headings everywhere.
+- Artificial statistics.
+- Placeholder members.
+- Repeated generic page layouts.
+
+Create a proper design system with consistent:
+
+- Colours.
+- Typography.
+- Spacing.
+- Buttons.
+- Inputs.
+- Dialogs.
+- Cards.
+- Navigation.
+- Status indicators.
+- Loading states.
+
+## 20.2 Navigation
+
+Design appropriate desktop and mobile navigation.
+
+Main navigation:
+
+- Discover.
+- Likes.
+- Matches.
+- Messages.
+- Communities.
+- Profile.
+
+Provide suitable access to:
+
+- Chatrooms.
+- Random Chat.
+- Notifications.
+- Settings.
+
+Do not overcrowd mobile navigation.
+
+## 20.3 Required website screens
+
+Build fully functional versions of:
+
+1. Landing page.
+2. Registration.
+3. Login.
+4. Profile onboarding.
+5. Profile completion.
+6. Profile editing.
+7. Photo management.
+8. Discover.
+9. Discovery filters.
+10. Member details.
+11. Likes.
+12. Matches.
+13. Conversations.
+14. Chatrooms.
+15. Groups.
+16. Group details.
+17. Random Chat.
+18. Notifications.
+19. Account settings.
+20. Privacy settings.
+21. Block list.
+22. Report form.
+23. Safety centre.
+24. Admin dashboard.
+25. Admin member management.
+26. Admin report management.
+27. Admin settings.
+28. Error pages.
+
+Every screen must connect to real application functionality.
+
+Do not leave buttons without actual functionality.
+
+If a feature is not implemented, do not present it as active. Use a clear disabled or unavailable state where appropriate.
+
+---
+
+# PART 21 — SECURITY AND PRIVACY
+
+Implement security at every layer.
+
+Requirements:
+
+- Secure authentication.
+- Password hashing.
+- Server-side authorization.
+- Zod validation.
+- CSRF protection where applicable.
+- Rate limiting.
+- Login abuse protection.
+- SQL injection prevention.
+- XSS prevention.
+- Secure cookie configuration.
+- Appropriate Content Security Policy.
+- Request-size restrictions.
+- Safe image upload handling.
+- Protected file access.
+- Secure session expiration.
+- Sensitive-field masking.
+- Safe error responses.
+- Admin audit logging.
+
+## 21.1 Privacy controls
+
+Members must be able to manage:
+
+- Profile visibility.
+- Discovery visibility.
+- Online status.
+- Public location information.
+- Read receipts where supported.
+- Notification preferences.
+- Block list.
+- Account deactivation.
+- Account deletion.
+
+Never publicly display:
+
+- Password hashes.
+- Private email addresses.
+- Private phone numbers.
+- Exact date of birth.
+- Exact GPS coordinates.
+- Internal verification data.
+- Private moderation notes.
+- Internal administrative records.
+
+## 21.2 Data deletion and retention
+
+Implement an appropriate account deletion workflow.
+
+Handle dependent profile data, photos, conversations, reports and audit records according to a documented retention policy and legal obligations.
+
+Do not indiscriminately delete evidence that must lawfully be retained.
+
+Document retention periods and data deletion behaviour.
+
+## 21.3 Legal review
+
+Prepare the product with privacy-by-design principles.
+
+Document the need for legal review under applicable Sri Lankan privacy and online-safety legislation, including the Personal Data Protection Act and subsequent amendments and commencement orders.
+
+Do not assume that a particular law is unchanged or that it has been repealed without current verification.
+
+Create:
+
+- Privacy Policy.
+- Terms and Conditions.
+- Community Guidelines.
+- Appropriate cookie disclosures.
+- Consent records.
+- Data retention policy.
+- Security incident procedures.
+
+Obtain qualified legal review before public launch.
+
+---
+
+# PART 22 — PERFORMANCE
+
+Optimize for normal Sri Lankan mobile internet conditions.
+
+Implement:
+
+- Efficient database queries.
+- Appropriate PostgreSQL indexes.
+- Pagination.
+- Image resizing.
+- Lazy loading.
+- Server-side rendering where useful.
+- Controlled polling.
+- Request cancellation.
+- Appropriate caching.
+- Loading skeletons.
+- Empty states.
+- Error handling.
+
+Do not fetch entire member lists, conversations or chat histories.
+
+Polling must be controlled and efficient.
+
+For example, use short polling intervals only for active screens, and use longer intervals or stop polling when the user is inactive.
+
+Do not create unnecessary database connection pressure.
+
+Use the Neon connection configuration appropriately.
+
+---
+
+# PART 23 — TESTING
+
+Do not assume a feature works because a button has been created.
+
+Test actual application behaviour.
+
+## 23.1 Unit tests
+
+Test:
+
+- Age eligibility.
+- Profile completion.
+- Preference validation.
+- Discovery filtering.
+- Like/pass functionality.
+- Mutual match creation.
+- Duplicate prevention.
+- Blocking.
+- Unmatching.
+- Notification creation.
+- Permission checks.
+- Random Chat eligibility.
+
+## 23.2 Integration tests
+
+Test:
+
+- Registration.
+- Login.
+- Session handling.
+- Prisma persistence.
+- Database transactions.
+- Profile editing.
+- Image authorization.
+- Message persistence.
+- Conversation access.
+- Chatroom membership.
+- Group permissions.
+- Random queue matching.
+- Concurrent matching.
+- Report creation.
+- Admin restrictions.
+
+## 23.3 End-to-end tests
+
+Use Playwright or an equivalent tool.
+
+Test the following complete journey:
+
+1. Register member A.
+2. Register member B.
+3. Confirm both are adults.
+4. Complete both profiles.
+5. Upload profile images.
+6. Sign in as member A.
+7. Discover member B.
+8. Like member B.
+9. Sign in as member B.
+10. Like member A.
+11. Confirm a mutual match exists.
+12. Send a private message.
+13. Receive the message from the second account.
+14. Refresh the browser and confirm persistence.
+15. Test message authorization.
+16. Join a chatroom.
+17. Exchange chatroom messages.
+18. Create and join a group.
+19. Test Random Chat with two available accounts.
+20. Test queue cancellation.
+21. Test skipping and disconnecting.
+22. Block another member.
+23. Confirm prohibited interactions stop.
+24. Submit a report.
+25. Log in as an administrator.
+26. Review and resolve the report.
+27. Confirm the administrative audit log.
+28. Test account deactivation and deletion.
+
+Create isolated test accounts using the application's actual registration system.
+
+Test fixtures must never become publicly discoverable production accounts.
+
+## 23.4 Database testing safety
+
+Never run destructive automated tests against a database containing real members.
+
+Use a separate Neon test branch or isolated test database configured through TEST_DATABASE_URL.
+
+Do not run schema resets against the user's main Neon database.
+
+---
+
+# PART 24 — DEVELOPMENT WORKFLOW
+
+This project must be completed progressively.
+
+Do not stop after the initial interface.
+
+## PHASE 1 — Repository inspection and foundation
+
+- Inspect all files.
+- Identify existing dependencies.
+- Inspect the Prisma configuration.
+- Inspect database connectivity.
+- Check existing authentication.
+- Check Next.js configuration.
+- Check TypeScript configuration.
+- Preserve useful existing code.
+- Configure Neon.
+- Configure Prisma.
+- Establish the design system.
+- Implement initial account functionality.
+
+Deliver a working website foundation.
+
+## PHASE 2 — Accounts and profiles
+
+- Registration.
+- Login.
+- Logout.
+- Adult eligibility.
+- Profile onboarding.
+- Profile editing.
+- Interests.
+- Languages.
+- Locations.
+- Local profile-photo upload.
+- Privacy controls.
+
+Test persistence in Neon.
+
+## PHASE 3 — Discovery and matching
+
+- Discover.
+- Filters.
+- Like.
+- Pass.
+- Mutual matches.
+- Match list.
+- Unmatch.
+- Block.
+- Preferences.
+
+Test with two real registered accounts.
+
+## PHASE 4 — Messaging
+
+- Conversation creation.
+- Message persistence.
+- Polling.
+- Message pagination.
+- Unread counts.
+- Notifications.
+- Authorization.
+- Block/unmatch enforcement.
+
+Test across two browser sessions.
+
+## PHASE 5 — Admin and safety
+
+- Admin seed.
+- Admin login.
+- RBAC.
+- Member management.
+- Reports.
+- Blocking.
+- Moderation.
+- Audit logs.
+- Safety centre.
+
+## PHASE 6 — Communities
+
+- Chatrooms.
+- Room membership.
+- Room messaging.
+- Group creation.
+- Group joining.
+- Group membership management.
+- Community moderation.
+
+## PHASE 7 — Random Chat
+
+- PostgreSQL queue.
+- Atomic pairing.
+- Waiting states.
+- Skip/next.
+- Session expiration.
+- Heartbeats.
+- Reconnection.
+- Abuse prevention.
+
+Test simultaneous queue participation with multiple real test accounts.
+
+## PHASE 8 — Testing and production preparation
+
+- Automated testing.
+- TypeScript verification.
+- Lint.
+- Production build.
+- Database migration review.
+- Security review.
+- Performance review.
+- Documentation.
+- Backup and recovery instructions.
+- Deployment-readiness assessment.
+
+Complete all these phases rather than stopping after a presentation-ready UI.
+
+Features can be disabled behind feature flags until their security and testing requirements are satisfied.
+
+---
+
+# PART 25 — DOCUMENTATION
+
+Create and maintain the following:
+
+## ARCHITECTURE.md
+
+Explain:
+
+- System architecture.
+- Frontend architecture.
+- Backend architecture.
+- Database responsibilities.
+- Authentication.
+- Service boundaries.
+- Communication flow.
+
+## DATABASE_DESIGN.md
+
+Explain:
+
+- Prisma models.
+- Relationships.
+- Indexes.
+- Constraints.
+- Transactions.
+- Migrations.
+
+## ENVIRONMENT.md
+
+Explain:
+
+- Required environment variables.
+- Neon setup.
+- Pooled connection.
+- Direct connection.
+- Local setup.
+- Development commands.
+- Troubleshooting.
+
+Do not include actual secrets.
+
+## SECURITY.md
+
+Explain:
+
+- Authentication.
+- Authorization.
+- Password security.
+- Rate limits.
+- File security.
+- Admin permissions.
+- Audit logs.
+
+## PRIVACY_AND_RETENTION.md
+
+Explain:
+
+- Personal information collected.
+- Visibility controls.
+- Storage.
+- Retention.
+- Deletion.
+- Moderation evidence.
+- Privacy limitations.
+
+## TESTING.md
+
+Explain:
+
+- Unit testing.
+- Integration testing.
+- E2E testing.
+- Test database configuration.
+- How to execute each suite.
+
+## PROJECT_PROGRESS.md
+
+Maintain actual progress throughout development.
+
+For every feature include:
+
+- Status.
+- Functionality completed.
+- Remaining requirements.
+- Files changed.
+- Database migrations.
+- Tests completed.
+- Known issues.
+- Dependencies.
+- Security notes.
+
+Use these statuses:
+
+- NOT STARTED.
+- IN PROGRESS.
+- IMPLEMENTED.
+- TESTED.
+- BLOCKED.
+
+Never mark something TESTED when only the UI has been created.
+
+---
+
+# PART 26 — DEFINITION OF DONE
+
+The MVP must not be considered complete until the following are genuinely working:
+
+### Accounts
+- Real registration.
+- Real login.
+- Password hashing.
+- Secure sessions.
+- Adult eligibility.
+- Profile completion.
+
+### Profiles
+- Profile creation.
+- Profile editing.
+- Local photo storage.
+- Interests.
+- Languages.
+- Location preferences.
+- Privacy settings.
+
+### Dating
+- Real profile discovery.
+- Filters.
+- Likes.
+- Passes.
+- Mutual matches.
+- Unmatching.
+- Blocking.
+
+### Messaging
+- Real conversations.
+- Persistent messages.
+- Message polling.
+- Unread counts.
+- Authorization.
+- Block enforcement.
+
+### Communities
+- Real chatrooms.
+- Real group membership.
+- Persistent community messages.
+- Moderation.
+
+### Random Chat
+- Real PostgreSQL queue.
+- Real two-member matching.
+- Atomic concurrency control.
+- Skip/next.
+- Session expiry.
+- Empty queue handling.
+
+### Administration
+- Protected dashboard.
+- Member management.
+- Reports.
+- Moderation.
+- Audit logs.
+- Role-based permissions.
+
+### Website quality
+- Sinhala.
+- Tamil.
+- English.
+- Responsive mobile layout.
+- Responsive desktop layout.
+- Accessible controls.
+- Loading states.
+- Empty states.
+- Error states.
+
+### Engineering
+- Neon PostgreSQL connected.
+- Prisma migrations.
+- No exposed credentials.
+- TypeScript checks passing.
+- Lint passing.
+- Automated tests.
+- Production build.
+- Setup documentation.
+- Known limitations documented.
+
+Do not falsely claim that the complete project is finished when any critical requirement remains incomplete.
+
+---
+
+# PART 27 — IMPORTANT WORKING RULES
+
+1. Inspect the existing repository before modifying it.
+2. Preserve useful existing code and working functionality.
+3. Do not unnecessarily replace the architecture.
+4. Never expose database credentials.
+5. Use Neon PostgreSQL as the single primary application database.
+6. Use Prisma ORM for normal database operations.
+7. Do not integrate deferred paid infrastructure.
+8. Do not create fake users or fabricated statistics.
+9. Do not build fake functionality.
+10. Do not leave nonfunctional buttons.
+11. Do not skip server-side authorization.
+12. Do not skip database migrations.
+13. Do not silently ignore errors.
+14. Do not claim tests passed without actually running them.
+15. Do not claim files were saved without verifying the changes.
+16. Do not stop after building the landing page.
+17. Maintain PROJECT_PROGRESS.md.
+18. Explain significant technical decisions.
+19. Make reasonable engineering decisions independently.
+20. Do not repeatedly ask for approval for obvious implementation steps.
+
+## LEARNING AND CODE EXPLANATION REQUIREMENT
+
+I am building this product while learning software development.
+
+When implementing substantial features:
+
+- Explain the goal first.
+- Show the relevant file structure.
+- Identify new files and modified files.
+- Provide complete working code.
+- Use useful comments for important code.
+- Explain important functions and workflows.
+- Explain frontend-to-server-to-database communication.
+- Provide the commands needed to run and test the feature.
+- Explain common errors and how to fix them.
+
+Keep code clean, readable, consistent and easy to understand.
+
+Do not just dump unstructured code.
+
+Preserve existing functionality and code conventions.
+
+---
+
+# FINAL EXECUTION INSTRUCTION
+
+Start by inspecting the actual project repository.
+
+Determine:
+
+1. Current project structure.
+2. Installed Next.js version.
+3. TypeScript configuration.
+4. Existing Prisma version.
+5. Current Prisma schema.
+6. Existing Neon connection configuration.
+7. Existing authentication implementation.
+8. Existing database tables and data.
+9. Existing working functionality.
+10. Current errors and incomplete features.
+
+Then present:
+
+- Repository assessment.
+- Recommended architecture.
+- Database assessment.
+- Implementation plan.
+- Identified risks.
+
+After that, proceed directly with implementation.
+
+Do not stop at planning.
+
+Build, test and document the application progressively.
+
+The ultimate goal is a complete, genuinely working, premium Sri Lankan dating and social connection WEBSITE connected to my Neon PostgreSQL database.
+
+Build the actual product, not a demonstration of what the product might look like.

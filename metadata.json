@@ -1,0 +1,6 @@
+{
+  "name": "Serendib Connect",
+  "description": "Multilingual Sri Lankan dating, friendship, and social connection platform supporting English, Sinhala, and Tamil.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
